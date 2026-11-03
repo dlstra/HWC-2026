@@ -503,6 +503,12 @@ section.alt { background: var(--dark2); }
   text-align: center;
 }
 .next-meet[hidden] { display: none; }
+.site-notice {
+  background: var(--crimson-bright); color: #fff; text-align: center;
+  font-family: var(--condensed); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 1rem; padding: 0.7rem 1rem;
+}
+.site-notice[hidden] { display: none; }
 .next-meet .section-label { justify-content: center; }
 .next-meet .section-label::after { content: ''; width: 20px; height: 1px; background: var(--crimson); }
 .next-meet-name {
@@ -1957,6 +1963,17 @@ footer span { color: var(--crimson-bright); }
 </div>
 
 <div class="cow-found-toast" id="cow-toast">⚔️ THE HIGHLANDER STRIKES!</div>
+
+<!-- Notice hides itself after data-until; delete the block once it has expired -->
+<div class="site-notice" id="site-notice" data-until="2026-11-03T22:00:00-06:00" hidden>
+  ⚔️ Practice is cancelled today, Tue 11/3 (and was cancelled Mon 11/2)
+</div>
+<script>
+  (function(){
+    var n = document.getElementById('site-notice');
+    if (Date.now() < new Date(n.dataset.until).getTime()) n.hidden = false;
+  })();
+</script>
 
 <header>
   <div class="logo-area" onclick="showPage('home')">
