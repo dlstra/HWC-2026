@@ -171,7 +171,7 @@ header::after {
 }
 
 nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-nav button, nav a.cta {
+nav button, nav a.cta, nav a.nav-link {
   font-family: var(--condensed);
   font-size: 0.75rem;
   letter-spacing: 2px;
@@ -188,7 +188,7 @@ nav button, nav a.cta {
   display: inline-flex;
   align-items: center;
 }
-nav button:hover, nav button.active {
+nav button:hover, nav button.active, nav a.nav-link:hover {
   background: rgba(139,26,26,0.3);
   color: var(--silver-light);
   border-color: var(--crimson);
@@ -1417,6 +1417,8 @@ section.alt { background: var(--dark2); }
 .form-success p { font-family: var(--heading); font-size: 1.2rem; color: var(--silver-light); letter-spacing: 2px; text-transform: uppercase; }
 
 /* FOOTER */
+footer a { color: var(--silver); text-decoration: none; border-bottom: 1px solid var(--crimson); }
+footer a:hover { color: var(--silver-light); }
 footer {
   background: #0a0a0a;
   color: var(--silver-dim);
@@ -1684,6 +1686,19 @@ footer span { color: var(--crimson-bright); }
   width: 100%;
   transition: background 0.2s, color 0.2s;
 }
+.mobile-nav-menu a.mnav-link {
+  font-family: var(--condensed);
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 16px 2rem;
+  color: var(--silver);
+  border-bottom: 1px solid rgba(139,26,26,0.2);
+  text-decoration: none;
+  display: block;
+}
+.mobile-nav-menu a.mnav-link:hover,
 .mobile-nav-menu button:hover,
 .mobile-nav-menu button.active {
   background: rgba(139,26,26,0.3);
@@ -2011,6 +2026,7 @@ footer span { color: var(--crimson-bright); }
       </div>
     </div>
     <button id="nav-contact" onclick="showPage('contact')">Contact</button>
+    <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener" class="nav-link">Manage Membership</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdz972u6X1xOWJk0biPmqSm5ufGcodX5oklrdwHEFdae769WA/viewform?usp=header" target="_blank" rel="noopener" class="cta" style="text-decoration:none;">Register Now</a>
   </nav>
   <button class="nav-toggle" id="nav-toggle" onclick="toggleMobileNav()" aria-label="Menu">
@@ -2043,6 +2059,7 @@ footer span { color: var(--crimson-bright); }
     </div>
   </div>
   <button id="mnav-contact" onclick="showPage('contact')">Contact</button>
+  <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener" class="mnav-link">Manage Membership</a>
 </div>
 
 <!-- HOME -->
@@ -2419,9 +2436,14 @@ footer span { color: var(--crimson-bright); }
       <div class="link-card-label">Dues & Fees</div>
       <div class="link-card-title">Make a Payment</div>
     </a>
+    <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener" class="link-card" style="text-decoration:none;">
+      <div class="link-icon moss-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d6338" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+      <div class="link-card-label">Card, Receipts, Pause or Cancel</div>
+      <div class="link-card-title">Manage Membership</div>
+    </a>
   </div>
 
-  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; All Rights Reserved</footer>
+  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
 </div>
 
 <!-- ABOUT -->
@@ -2475,7 +2497,7 @@ footer span { color: var(--crimson-bright); }
       <div class="coach-card"><div class="coach-photo"><img src="coach-livan.jpg" alt="Livan López" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div><div class="coach-info"><div class="coach-title-box"><div class="coach-role">Assistant Coach</div></div><div class="coach-name">Livan López</div><div class="coach-bio" id="hwc-bio-7">Livan López is a Cuban freestyle wrestler and Olympic bronze medalist, recognized internationally for his technical skill, speed, and competitive consistency at the highest levels of the sport. He earned bronze at the 2012 London Olympic Games in the 66 kg division, marking one of the highlights of his career on the world stage. López is also a 2011 World Championship bronze medalist and 2011 Pan American Games gold medalist, establishing himself as one of Cuba's most accomplished athletes of his generation. Known for his disciplined approach and ability to perform under pressure, he has represented Cuba in numerous World Championships and major international events. Today, his legacy continues to inspire wrestlers around the world through his achievements and dedication to the sport.</div><button class="bio-toggle" onclick="toggleBio('hwc-bio-7', this)">Show More ›</button></div></div>
     </div>
   </section>
-  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; All Rights Reserved</footer>
+  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
 </div>
 
 <!-- PRIVATE LESSONS -->
@@ -2523,7 +2545,7 @@ footer span { color: var(--crimson-bright); }
       <button class="lesson-booking-btn" onclick="showPage('contact')">Book a Private Lesson</button>
     </div>
   </section>
-  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; All Rights Reserved</footer>
+  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
 </div>
 
 <!-- CONTACT -->
@@ -2592,7 +2614,7 @@ footer span { color: var(--crimson-bright); }
       </div>
     </div>
   </div>
-  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; All Rights Reserved</footer>
+  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
 </div>
 
 <!-- FUEL & HYDRATION -->
@@ -2809,7 +2831,7 @@ footer span { color: var(--crimson-bright); }
     </div>
   </section>
 
-  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; All Rights Reserved</footer>
+  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
 </div>
 
 <!-- CHAT WIDGET -->
@@ -3021,6 +3043,8 @@ PAGES ON THE WEBSITE: Home, About Us, Private Lessons, Contact
 PRIVATE LESSONS: Available with all four staff members. Sessions by appointment. Duration options: 30/45/60 minutes. Location, pricing, and scheduling details are placeholders — direct users to the Contact page for specifics.
 
 REGISTRATION: Users can register via the "Register Now" button on the site. For details, direct them to the Contact page.
+
+MANAGE MEMBERSHIP: Families can update their card, view receipts, pause (1, 2 or 3 months, once a year) or cancel their monthly membership themselves using the "Manage Membership" link in the site menu and footer (https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00). They must sign in with the same email they used to register. For longer pauses or refunds, direct them to the Contact page.
 
 USAW CARDS: USA Wrestling membership cards. Link available on the site to teamusa.org/USA-Wrestling.
 
