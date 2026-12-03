@@ -366,7 +366,7 @@ nav button.cta:hover, nav a.cta:hover { background: var(--crimson-bright); box-s
 .cti-card-value a { color: var(--crimson-bright); text-decoration: none; }
 .cti-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .cti-links .hero-cta { margin: 0; }
-.cti-weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin: 0 auto 56px; text-align: left; }
+.cti-weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin: 0 auto 56px; text-align: left; max-width: 560px; }
 .cti-team h3 { font-family: Cinzel, serif; font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; margin: 0 0 12px; }
 .cti-team h3 span { color: #C0272D; }
 .cti-wrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 8px; background: rgba(255,255,255,0.02); }
@@ -2599,14 +2599,14 @@ footer span { color: var(--crimson-bright); }
     <div class="page-banner-text">
       <div class="page-banner-eyebrow">Dual Tournament</div>
       <h2>Come &amp; Take It <span>Duals</span></h2>
-      <p>Highlander is taking a boys dual team to Come &amp; Take It Duals in Bryan, January 9&ndash;10, 2027.</p>
+      <p>Highlander is taking a boys youth (K&ndash;8) dual team to Come &amp; Take It Duals in Bryan, January 9&ndash;10, 2027.</p>
     </div>
   </div>
   <section style="padding:80px 48px; max-width:1100px; margin:0 auto; text-align:center;">
     <div class="cti-details">
       <div class="cti-card"><div class="cti-card-label">Dates</div><div class="cti-card-value">Sat, Jan 9 &ndash; Sun, Jan 10, 2027</div></div>
       <div class="cti-card"><div class="cti-card-label">Location</div><div class="cti-card-value">Legends Event Center<br><a href="https://maps.google.com/?q=2533+Midtown+Park+Blvd,+Bryan,+TX+77801" target="_blank" rel="noopener">2533 Midtown Park Blvd, Bryan, TX</a></div></div>
-      <div class="cti-card"><div class="cti-card-label">Team</div><div class="cti-card-value">Boys dual team only</div></div>
+      <div class="cti-card"><div class="cti-card-label">Team</div><div class="cti-card-value">Boys youth team only (grades K&ndash;8)</div></div>
       <div class="cti-card"><div class="cti-card-label">Coaches</div><div class="cti-card-value">HWC coaches attending</div></div>
       <div class="cti-card"><div class="cti-card-label">Official Event Page</div><div class="cti-card-value"><a href="https://txusaw.com/event/come-take-it-duals/" target="_blank" rel="noopener">Texas USA Wrestling &rsaquo;</a></div></div>
     </div>
@@ -3025,21 +3025,7 @@ var CTI_WEIGHTS = [
   { team: "Youth", weight: "110", url: "https://buy.stripe.com/4gM3cu53L1amgzI7MWfMA0u" },
   { team: "Youth", weight: "120", url: "https://buy.stripe.com/bJedR83ZHg5g97ggjsfMA0v" },
   { team: "Youth", weight: "135", url: "https://buy.stripe.com/28EdR8ao55qC1EOebkfMA0w" },
-  { team: "Youth", weight: "HWT", url: "https://buy.stripe.com/eVq6oGfIpcT42ISd7gfMA0x" },
-  { team: "High School", weight: "90", url: "https://buy.stripe.com/3cIaEW2VDaKW5V46ISfMA0y" },
-  { team: "High School", weight: "98", url: "https://buy.stripe.com/dRm14m1Rzg5gbfo4AKfMA0z" },
-  { team: "High School", weight: "105", url: "https://buy.stripe.com/8x29ASbs95qCfvEd7gfMA0A" },
-  { team: "High School", weight: "110", url: "https://buy.stripe.com/9B67sKgMtaKW97g2sCfMA0B" },
-  { team: "High School", weight: "118", url: "https://buy.stripe.com/7sYfZgbs9cT4fvEaZ8fMA0C" },
-  { team: "High School", weight: "124", url: "https://buy.stripe.com/9B628qbs95qCerAgjsfMA0D" },
-  { team: "High School", weight: "133", url: "https://buy.stripe.com/5kQ8wO53Lg5g4R08R0fMA0E" },
-  { team: "High School", weight: "142", url: "https://buy.stripe.com/7sY28q0Nv3iu3MWaZ8fMA0F" },
-  { team: "High School", weight: "152", url: "https://buy.stripe.com/fZucN41Rz6uG97g8R0fMA0G" },
-  { team: "High School", weight: "165", url: "https://buy.stripe.com/3cI14m7bT7yK1EO9V4fMA0H" },
-  { team: "High School", weight: "175", url: "https://buy.stripe.com/8x2bJ02VD4my5V4ebkfMA0I" },
-  { team: "High School", weight: "185", url: "https://buy.stripe.com/28E00i9k16uGbfoffofMA0J" },
-  { team: "High School", weight: "205", url: "https://buy.stripe.com/cNi3cu53L2eq83cffofMA0K" },
-  { team: "High School", weight: "285", url: "https://buy.stripe.com/dRm5kC1Rz6uGerAaZ8fMA0L" }
+  { team: "Youth", weight: "HWT", url: "https://buy.stripe.com/eVq6oGfIpcT42ISd7gfMA0x" }
 ];
 // Published CSV of the roster sheet's "Roster" tab (Weight | Filled | Name | Team).
 // Weights marked Paid or Filled there show as Taken. Leave blank to show all as open.
@@ -3047,7 +3033,7 @@ var CTI_ROSTER_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgn6Vo0xf
 function renderCTIWeights(taken) {
   var box = document.getElementById("cti-weights");
   if (!box) return;
-  box.innerHTML = ["Youth", "High School"].map(function (team) {
+  box.innerHTML = ["Youth"].map(function (team) {
     var rows = CTI_WEIGHTS.filter(function (w) { return w.team === team; }).map(function (w) {
       var isTaken = taken[team + "|" + w.weight.toUpperCase()];
       var label = w.weight === "HWT" ? "HWT" : w.weight + " lb";
@@ -3055,7 +3041,7 @@ function renderCTIWeights(taken) {
         (isTaken ? '<span class="cti-taken">Taken</span>'
                  : '<a class="cti-claim" href="' + w.url + '" target="_blank" rel="noopener">Hold for $50 &rsaquo;</a>') + '</div>';
     }).join("");
-    return '<div class="cti-team"><h3>' + (team === "Youth" ? 'Youth <span>Team</span>' : 'High School <span>Team</span>') + '</h3>' + rows + '</div>';
+    return '<div class="cti-team"><h3>' + 'Youth <span>Team</span> (K&ndash;8)' + '</h3>' + rows + '</div>';
   }).join("");
 }
 function loadCTIRoster() {
@@ -3200,7 +3186,7 @@ REGISTRATION: Users can register via the "Register Now" button on the site. For 
 
 MANAGE MEMBERSHIP: Families can update their card, view receipts, pause (1, 2 or 3 months, once a year) or cancel their monthly membership themselves using the "Manage Membership" link in the site menu and footer (https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00). They must sign in with the same email they used to register. For longer pauses or refunds, direct them to the Contact page.
 
-COME & TAKE IT DUALS: HWC is taking a boys dual team only (no girls team) to Come & Take It Duals, Jan 9-10, 2027 at Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX. HWC coaches are attending. To join, families pick an open weight class on the Come & Take It Duals page (#cti) and pay the $50 non-refundable deposit through Stripe; one wrestler per weight, first paid first held. Youth and High School boys teams. Roster and travel info are on the same page and the "C&T Duals" menu. Official event page: https://txusaw.com/event/come-take-it-duals/
+COME & TAKE IT DUALS: HWC is taking a boys youth dual team only (grades K-8; no girls or high school team) to Come & Take It Duals, Jan 9-10, 2027 at Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX. HWC coaches are attending. To join, families pick an open weight class on the Come & Take It Duals page (#cti) and pay the $50 non-refundable deposit through Stripe; one wrestler per weight, first paid first held. Youth (K-8) boys team only; Come & Take It Duals is a K-8 event. Roster and travel info are on the same page and the "C&T Duals" menu. Official event page: https://txusaw.com/event/come-take-it-duals/
 
 USAW CARDS: USA Wrestling membership cards. Link available on the site to teamusa.org/USA-Wrestling.
 
