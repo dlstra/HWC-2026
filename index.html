@@ -357,6 +357,16 @@ nav button.cta:hover, nav a.cta:hover { background: var(--crimson-bright); box-s
 .matbash-menu a:hover { color: #C0272D; background: rgba(192,39,45,0.08); }
 .sponsors-nav-wrap { position: relative; display: inline-flex; align-items: center; }
 .sponsors-nav-wrap .matbash-menu { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+/* COME & TAKE IT DUALS */
+.cti-nav-wrap.cti-hidden { display: none !important; }
+.cti-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 0 auto 48px; text-align: left; }
+.cti-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(192,39,45,0.35); border-radius: 10px; padding: 22px 24px; }
+.cti-card-label { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #C0272D; margin-bottom: 8px; }
+.cti-card-value { color: rgba(255,255,255,0.88); font-size: 16px; line-height: 1.5; }
+.cti-card-value a { color: var(--crimson-bright); text-decoration: none; }
+.cti-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.cti-links .hero-cta { margin: 0; }
+.cti-soon { font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.14em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 28px; }
 
   width: 280px;
   min-height: 260px;
@@ -2013,6 +2023,10 @@ footer span { color: var(--crimson-bright); }
         <a href="https://highlander-wrestling-club-ots2026.itemorder.com/shop/home/" target="_blank" rel="noopener">Shop Store</a>
       </div>
     </div>
+    <div class="sponsors-nav-wrap cti-nav-wrap">
+      <button id="nav-cti" onclick="toggleCTI()">C&amp;T Duals ▾</button>
+      <div class="matbash-menu cti-menu" id="cti-menu"></div>
+    </div>
     <button id="nav-home" class="active" onclick="showPage('home')">Home</button>
     <button id="nav-about" onclick="showPage('about')">About Us</button>
     <button id="nav-lessons" onclick="showPage('lessons')">Private Lessons</button>
@@ -2057,6 +2071,10 @@ footer span { color: var(--crimson-bright); }
       <a href="https://docs.google.com/document/d/16J1QY26Nh4DRZUyGRso1RFPjh4FowF2E9aD2eD9Btng/view?usp=sharing" target="_blank">Travel Information</a>
       <a href="https://highlander-wrestling-club-ots2026.itemorder.com/shop/home/" target="_blank" rel="noopener">Shop Store</a>
     </div>
+  </div>
+  <div class="sponsors-nav-wrap cti-nav-wrap" style="width:100%; padding:4px 0; display:block;">
+    <button id="mnav-cti" onclick="toggleCTI()" style="width:100%; text-align:left;">Come &amp; Take It Duals ▾</button>
+    <div class="matbash-menu cti-menu" id="cti-menu-mobile" style="position:static; transform:none; display:none; box-shadow:none; border-radius:0;"></div>
   </div>
   <button id="mnav-contact" onclick="showPage('contact')">Contact</button>
   <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener" class="mnav-link">Manage Membership</a>
@@ -2287,7 +2305,7 @@ footer span { color: var(--crimson-bright); }
         <tr class="uncoached"><td>12/13</td><td>TX USAW South Region &ndash; Team Texas Clinic <span class="coach-flag-off">No HWC coaches</span></td><td>TBD</td><td><span class="event-type tournament">Clinic</span></td></tr>
         <tr class="uncoached"><td>12/19</td><td>KT3 Tournament <span class="coach-flag-off">No HWC coaches</span></td><td>TBD</td><td><span class="event-type tournament">Tournament</span></td></tr>
         <tr class="uncoached"><td>01/02</td><td>SKWC 16th Annual Dermody Open <span class="coach-flag-off">No HWC coaches</span></td><td>Spring Klein Wrestling Club, 18016 Strack Drive East, Spring, TX</td><td><span class="event-type tournament">Tournament</span></td></tr>
-        <tr class="coached"><td>01/09–01/10</td><td>Come &amp; Take It Duals <span class="coach-flag">HWC Coaches Attending</span></td><td>Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX</td><td><span class="event-type dual">Dual</span></td></tr>
+        <tr class="coached"><td>01/09–01/10</td><td><a href="#cti" onclick="showPage('cti'); return false;" style="color:inherit;">Come &amp; Take It Duals</a> <span class="coach-flag">HWC Coaches Attending</span></td><td>Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX</td><td><span class="event-type dual">Dual</span></td></tr>
         <tr class="coached"><td>01/09–01/10</td><td>Texas Nationals <span class="coach-flag">HWC Coaches Attending</span></td><td>Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX</td><td><span class="event-type tournament">Tournament</span></td></tr>
         <tr class="uncoached"><td>01/16</td><td>SKWC Wildcat Brawl <span class="coach-flag-off">No HWC coaches</span></td><td>Spring Klein Wrestling Club, 18016 Strack Drive East, Spring, TX</td><td><span class="event-type tournament">Tournament</span></td></tr>
         <tr class="uncoached"><td>01/23</td><td>Heart of Texas Nationals <span class="coach-flag-off">No HWC coaches</span></td><td>TBD</td><td><span class="event-type tournament">Tournament</span></td></tr>
@@ -2562,6 +2580,28 @@ footer span { color: var(--crimson-bright); }
     <p style="font-family:Cinzel,serif; font-size:14px; letter-spacing:0.16em; color:rgba(255,255,255,0.5); text-transform:uppercase; margin-bottom:32px;">Tournament details and registration link coming soon.</p>
     <a href="YOUR_REGISTRATION_LINK_HERE" target="_blank" class="hero-cta">Register Now</a>
   </section>
+</div>
+
+<!-- COME & TAKE IT DUALS -->
+<div id="page-cti" class="page">
+  <div class="page-banner">
+    <div class="page-banner-text">
+      <div class="page-banner-eyebrow">Dual Tournament</div>
+      <h2>Come &amp; Take It <span>Duals</span></h2>
+      <p>Highlander is taking a boys dual team to Come &amp; Take It Duals in Bryan, January 9&ndash;10, 2027.</p>
+    </div>
+  </div>
+  <section style="padding:80px 48px; max-width:1100px; margin:0 auto; text-align:center;">
+    <div class="cti-details">
+      <div class="cti-card"><div class="cti-card-label">Dates</div><div class="cti-card-value">Sat, Jan 9 &ndash; Sun, Jan 10, 2027</div></div>
+      <div class="cti-card"><div class="cti-card-label">Location</div><div class="cti-card-value">Legends Event Center<br><a href="https://maps.google.com/?q=2533+Midtown+Park+Blvd,+Bryan,+TX+77801" target="_blank" rel="noopener">2533 Midtown Park Blvd, Bryan, TX</a></div></div>
+      <div class="cti-card"><div class="cti-card-label">Team</div><div class="cti-card-value">Boys dual team only</div></div>
+      <div class="cti-card"><div class="cti-card-label">Coaches</div><div class="cti-card-value">HWC coaches attending</div></div>
+    </div>
+    <p class="cti-soon" id="cti-soon">Sign-up, roster and travel details coming soon.</p>
+    <div class="cti-links" id="cti-page-links"></div>
+  </section>
+  <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
 </div>
 
 <div id="page-contact" class="page">
@@ -2947,6 +2987,43 @@ document.addEventListener("click", function(e) {
   }
 });
 
+// ===== COME & TAKE IT DUALS =====
+// Paste each link between the quotes. Any link left blank stays hidden
+// on the page and in the menu, so nothing broken ever shows.
+var CTI_LINKS = [
+  { label: "Sign Up",            url: "" },
+  { label: "Pay Deposit",        url: "" },
+  { label: "Dual Team Roster",   url: "" },
+  { label: "Tournament Details", url: "" },
+  { label: "Travel Information", url: "" },
+  { label: "Shop Store",         url: "https://highlander-wrestling-club-ots2026.itemorder.com/shop/home/" }
+];
+var CTI_HIDE_AFTER = new Date("2027-01-11T00:00:00-06:00"); // menu button disappears after the event
+(function buildCTI() {
+  var live = CTI_LINKS.filter(function (l) { return l.url; });
+  document.querySelectorAll(".cti-menu").forEach(function (menu) {
+    var html = '<a href="javascript:void(0)" onclick="toggleCTI(); showPage(\'cti\');">Event Info</a>';
+    live.forEach(function (l) { html += '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>'; });
+    menu.innerHTML = html;
+  });
+  var page = document.getElementById("cti-page-links");
+  if (page) page.innerHTML = live.map(function (l) { return '<a href="' + l.url + '" target="_blank" rel="noopener" class="hero-cta">' + l.label + '</a>'; }).join("");
+  var soon = document.getElementById("cti-soon");
+  if (soon && live.some(function (l) { return l.label === "Sign Up"; })) soon.style.display = "none";
+  if (new Date() >= CTI_HIDE_AFTER) document.querySelectorAll(".cti-nav-wrap").forEach(function (el) { el.classList.add("cti-hidden"); });
+})();
+function toggleCTI() {
+  var d = document.getElementById("cti-menu"), m = document.getElementById("cti-menu-mobile");
+  if (d) d.classList.toggle("open");
+  if (m) m.style.display = m.style.display === "block" ? "none" : "block";
+}
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".cti-nav-wrap")) {
+    var d = document.getElementById("cti-menu"); if (d) d.classList.remove("open");
+    var m = document.getElementById("cti-menu-mobile"); if (m) m.style.display = "none";
+  }
+});
+
 function toggleSponsors() {
   const desktop = document.getElementById("sponsors-menu");
   const mobile = document.getElementById("sponsors-menu-mobile");
@@ -3045,6 +3122,8 @@ PRIVATE LESSONS: Available with all four staff members. Sessions by appointment.
 REGISTRATION: Users can register via the "Register Now" button on the site. For details, direct them to the Contact page.
 
 MANAGE MEMBERSHIP: Families can update their card, view receipts, pause (1, 2 or 3 months, once a year) or cancel their monthly membership themselves using the "Manage Membership" link in the site menu and footer (https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00). They must sign in with the same email they used to register. For longer pauses or refunds, direct them to the Contact page.
+
+COME & TAKE IT DUALS: HWC is taking a boys dual team only (no girls team) to Come & Take It Duals, Jan 9-10, 2027 at Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX. HWC coaches are attending. Details and links are on the "C&T Duals" menu / Come & Take It Duals page (#cti).
 
 USAW CARDS: USA Wrestling membership cards. Link available on the site to teamusa.org/USA-Wrestling.
 
