@@ -366,6 +366,16 @@ nav button.cta:hover, nav a.cta:hover { background: var(--crimson-bright); box-s
 .cti-card-value a { color: var(--crimson-bright); text-decoration: none; }
 .cti-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .cti-links .hero-cta { margin: 0; }
+.cti-weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin: 0 auto 56px; text-align: left; }
+.cti-team h3 { font-family: Cinzel, serif; font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; margin: 0 0 12px; }
+.cti-team h3 span { color: #C0272D; }
+.cti-wrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 8px; background: rgba(255,255,255,0.02); }
+.cti-wlabel { font-family: Cinzel, serif; font-size: 15px; letter-spacing: 0.08em; color: rgba(255,255,255,0.9); min-width: 70px; }
+.cti-claim { font-family: Cinzel, serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: #8B1A1F; border: 1px solid #C0272D; border-radius: 6px; padding: 8px 14px; text-decoration: none; white-space: nowrap; }
+.cti-claim:hover { background: #C0272D; }
+.cti-taken { font-family: Cinzel, serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); padding: 8px 14px; border: 1px dashed rgba(255,255,255,0.2); border-radius: 6px; white-space: nowrap; }
+.cti-wrow.is-taken .cti-wlabel { color: rgba(255,255,255,0.4); text-decoration: line-through; }
+.cti-howto { max-width: 760px; margin: 0 auto 28px; color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.6; }
 .cti-soon { font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.14em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 28px; }
 
   width: 280px;
@@ -2600,7 +2610,9 @@ footer span { color: var(--crimson-bright); }
       <div class="cti-card"><div class="cti-card-label">Coaches</div><div class="cti-card-value">HWC coaches attending</div></div>
       <div class="cti-card"><div class="cti-card-label">Official Event Page</div><div class="cti-card-value"><a href="https://txusaw.com/event/come-take-it-duals/" target="_blank" rel="noopener">Texas USA Wrestling &rsaquo;</a></div></div>
     </div>
-    <p class="cti-soon" id="cti-soon">Sign-up, roster and travel details coming soon.</p>
+    <h2 id="cti-claim" style="font-family:Cinzel,serif; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:0.06em; color:#fff; margin:0 0 14px;">Hold Your <span style="color:#C0272D;">Weight Class</span></h2>
+    <p class="cti-howto">Pick your wrestler's weight and pay the <strong>$50 non-refundable deposit</strong> to hold it. One wrestler per weight &mdash; first paid, first held. Once a weight is paid it shows <strong>Taken</strong>.</p>
+    <div class="cti-weights" id="cti-weights"></div>
     <div class="cti-links" id="cti-page-links"></div>
   </section>
   <footer>&copy; 2026 <span>Highlander</span> Wrestling Club &nbsp;|&nbsp; <a href="https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00" target="_blank" rel="noopener">Manage Membership</a> &nbsp;|&nbsp; All Rights Reserved</footer>
@@ -2993,25 +3005,88 @@ document.addEventListener("click", function(e) {
 // Paste each link between the quotes. Any link left blank stays hidden
 // on the page and in the menu, so nothing broken ever shows.
 var CTI_LINKS = [
-  { label: "Sign Up",            url: "https://docs.google.com/forms/d/1BzAP6NOHcYeLxN2F-BMB9TaUuhIgbM8X6mxnDCR5l7U/viewform" },
-  { label: "Pay $50 Deposit",    url: "https://docs.google.com/forms/d/e/1FAIpQLSfmxQ1cgqM9NTzJxT_MRwudkOYh4nCvXiY1wzuXF_0hKgVhXQ/viewform?usp=header" },
   { label: "Dual Team Roster",   url: "https://docs.google.com/spreadsheets/d/1yzTENn8LJWsSVw2AiBETfAKSl4v8f7FEf5WmaE3mTn8/view?usp=sharing" },
   { label: "Tournament Details", url: "https://txusaw.com/event/come-take-it-duals/" },
   { label: "Travel Information", url: "https://docs.google.com/document/d/1ks-Dq5_C1yHlMBlbF3TLO_PNSv3nIekRsXBI-9f-0rk/view?usp=sharing" },
   { label: "Shop Store",         url: "https://highlander-wrestling-club-ots2026.itemorder.com/shop/home/" }
 ];
+// One Stripe payment link per weight. Each link closes itself after one payment.
+var CTI_WEIGHTS = [
+  { team: "Youth", weight: "50", url: "https://buy.stripe.com/9B6eVcfIpaKW97gd7gfMA0k" },
+  { team: "Youth", weight: "55", url: "https://buy.stripe.com/3cIfZg0Nv06icjs3wGfMA0l" },
+  { team: "Youth", weight: "60", url: "https://buy.stripe.com/dRmeVccwd6uGdnwc3cfMA0m" },
+  { team: "Youth", weight: "65", url: "https://buy.stripe.com/dRmaEW9k13iu0AK3wGfMA0n" },
+  { team: "Youth", weight: "70", url: "https://buy.stripe.com/6oU5kCbs94myabk0kufMA0o" },
+  { team: "Youth", weight: "75", url: "https://buy.stripe.com/9B6fZg8fX9GSfvE3wGfMA0p" },
+  { team: "Youth", weight: "80", url: "https://buy.stripe.com/8x2dR89k1aKWerA0kufMA0q" },
+  { team: "Youth", weight: "85", url: "https://buy.stripe.com/7sYfZg53Lg5g3MW9V4fMA0r" },
+  { team: "Youth", weight: "92", url: "https://buy.stripe.com/28E7sK9k1cT46Z85EOfMA0s" },
+  { team: "Youth", weight: "100", url: "https://buy.stripe.com/aFa5kC0Nv7yKbfo7MWfMA0t" },
+  { team: "Youth", weight: "110", url: "https://buy.stripe.com/4gM3cu53L1amgzI7MWfMA0u" },
+  { team: "Youth", weight: "120", url: "https://buy.stripe.com/bJedR83ZHg5g97ggjsfMA0v" },
+  { team: "Youth", weight: "135", url: "https://buy.stripe.com/28EdR8ao55qC1EOebkfMA0w" },
+  { team: "Youth", weight: "HWT", url: "https://buy.stripe.com/eVq6oGfIpcT42ISd7gfMA0x" },
+  { team: "High School", weight: "90", url: "https://buy.stripe.com/3cIaEW2VDaKW5V46ISfMA0y" },
+  { team: "High School", weight: "98", url: "https://buy.stripe.com/dRm14m1Rzg5gbfo4AKfMA0z" },
+  { team: "High School", weight: "105", url: "https://buy.stripe.com/8x29ASbs95qCfvEd7gfMA0A" },
+  { team: "High School", weight: "110", url: "https://buy.stripe.com/9B67sKgMtaKW97g2sCfMA0B" },
+  { team: "High School", weight: "118", url: "https://buy.stripe.com/7sYfZgbs9cT4fvEaZ8fMA0C" },
+  { team: "High School", weight: "124", url: "https://buy.stripe.com/9B628qbs95qCerAgjsfMA0D" },
+  { team: "High School", weight: "133", url: "https://buy.stripe.com/5kQ8wO53Lg5g4R08R0fMA0E" },
+  { team: "High School", weight: "142", url: "https://buy.stripe.com/7sY28q0Nv3iu3MWaZ8fMA0F" },
+  { team: "High School", weight: "152", url: "https://buy.stripe.com/fZucN41Rz6uG97g8R0fMA0G" },
+  { team: "High School", weight: "165", url: "https://buy.stripe.com/3cI14m7bT7yK1EO9V4fMA0H" },
+  { team: "High School", weight: "175", url: "https://buy.stripe.com/8x2bJ02VD4my5V4ebkfMA0I" },
+  { team: "High School", weight: "185", url: "https://buy.stripe.com/28E00i9k16uGbfoffofMA0J" },
+  { team: "High School", weight: "205", url: "https://buy.stripe.com/cNi3cu53L2eq83cffofMA0K" },
+  { team: "High School", weight: "285", url: "https://buy.stripe.com/dRm5kC1Rz6uGerAaZ8fMA0L" }
+];
+// Published CSV of the roster sheet's "Roster" tab (Weight | Filled | Name | Team).
+// Weights marked Paid or Filled there show as Taken. Leave blank to show all as open.
+var CTI_ROSTER_CSV = "";
+function renderCTIWeights(taken) {
+  var box = document.getElementById("cti-weights");
+  if (!box) return;
+  box.innerHTML = ["Youth", "High School"].map(function (team) {
+    var rows = CTI_WEIGHTS.filter(function (w) { return w.team === team; }).map(function (w) {
+      var isTaken = taken[team + "|" + w.weight.toUpperCase()];
+      var label = w.weight === "HWT" ? "HWT" : w.weight + " lb";
+      return '<div class="cti-wrow' + (isTaken ? " is-taken" : "") + '"><span class="cti-wlabel">' + label + '</span>' +
+        (isTaken ? '<span class="cti-taken">Taken</span>'
+                 : '<a class="cti-claim" href="' + w.url + '" target="_blank" rel="noopener">Hold for $50 &rsaquo;</a>') + '</div>';
+    }).join("");
+    return '<div class="cti-team"><h3>' + (team === "Youth" ? 'Youth <span>Team</span>' : 'High School <span>Team</span>') + '</h3>' + rows + '</div>';
+  }).join("");
+}
+function loadCTIRoster() {
+  renderCTIWeights({});
+  if (!CTI_ROSTER_CSV) return;
+  fetch(CTI_ROSTER_CSV + (CTI_ROSTER_CSV.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now())
+    .then(function (r) { return r.ok ? r.text() : ""; })
+    .then(function (csv) {
+      var taken = {};
+      csv.split(/\r?\n/).slice(1).forEach(function (line) {
+        var c = line.split(",");                       // Weight, Filled, Name, Team
+        if (c.length < 4) return;
+        var filled = c[1].replace(/"/g, "").trim();
+        if (filled && filled !== "Empty") taken[c[3].replace(/"/g, "").trim() + "|" + c[0].replace(/"/g, "").trim().toUpperCase()] = true;
+      });
+      renderCTIWeights(taken);
+    })
+    .catch(function () {});
+}
+loadCTIRoster();
 var CTI_HIDE_AFTER = new Date("2027-01-11T00:00:00-06:00"); // menu button disappears after the event
 (function buildCTI() {
   var live = CTI_LINKS.filter(function (l) { return l.url; });
   document.querySelectorAll(".cti-menu").forEach(function (menu) {
-    var html = '<a href="javascript:void(0)" onclick="toggleCTI(); showPage(\'cti\');">Event Info</a>';
+    var html = '<a href="javascript:void(0)" onclick="toggleCTI(); showPage(\'cti\');">Event Info</a>' +
+               '<a href="javascript:void(0)" onclick="toggleCTI(); showPage(\'cti\'); setTimeout(function(){ document.getElementById(\'cti-claim\').scrollIntoView({behavior:\'smooth\'}); }, 50);">Hold a Weight ($50)</a>';
     live.forEach(function (l) { html += '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>'; });
     menu.innerHTML = html;
   });
   var page = document.getElementById("cti-page-links");
   if (page) page.innerHTML = live.map(function (l) { return '<a href="' + l.url + '" target="_blank" rel="noopener" class="hero-cta">' + l.label + '</a>'; }).join("");
-  var soon = document.getElementById("cti-soon");
-  if (soon && live.some(function (l) { return l.label === "Sign Up"; })) soon.style.display = "none";
   if (new Date() >= CTI_HIDE_AFTER) document.querySelectorAll(".cti-nav-wrap").forEach(function (el) { el.classList.add("cti-hidden"); });
 })();
 function toggleCTI() {
@@ -3125,7 +3200,7 @@ REGISTRATION: Users can register via the "Register Now" button on the site. For 
 
 MANAGE MEMBERSHIP: Families can update their card, view receipts, pause (1, 2 or 3 months, once a year) or cancel their monthly membership themselves using the "Manage Membership" link in the site menu and footer (https://billing.stripe.com/p/login/3cIeVc3ZHbP03MWd7gfMA00). They must sign in with the same email they used to register. For longer pauses or refunds, direct them to the Contact page.
 
-COME & TAKE IT DUALS: HWC is taking a boys dual team only (no girls team) to Come & Take It Duals, Jan 9-10, 2027 at Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX. HWC coaches are attending. Sign up, the $50 deposit, roster and travel info are on the "C&T Duals" menu / Come & Take It Duals page (#cti). Official event page: https://txusaw.com/event/come-take-it-duals/
+COME & TAKE IT DUALS: HWC is taking a boys dual team only (no girls team) to Come & Take It Duals, Jan 9-10, 2027 at Legends Event Center, 2533 Midtown Park Blvd, Bryan, TX. HWC coaches are attending. To join, families pick an open weight class on the Come & Take It Duals page (#cti) and pay the $50 non-refundable deposit through Stripe; one wrestler per weight, first paid first held. Youth and High School boys teams. Roster and travel info are on the same page and the "C&T Duals" menu. Official event page: https://txusaw.com/event/come-take-it-duals/
 
 USAW CARDS: USA Wrestling membership cards. Link available on the site to teamusa.org/USA-Wrestling.
 
