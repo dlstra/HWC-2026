@@ -2239,8 +2239,7 @@ footer span { color: var(--crimson-bright); }
       <div class="cal-legend">
         <span><span class="dot"></span> Practice</span>
         <span><span class="dot cancelled"></span> Cancelled</span>
-        <span><span class="dot meet"></span> Events (tournaments, duals, clinics)</span>
-        <span style="color:#d9a566;">&#9733; HWC coaches attending</span>
+        <span><span class="dot meet"></span> Events with HWC coaches</span>
       </div>
     </div>
 
@@ -2255,7 +2254,7 @@ footer span { color: var(--crimson-bright); }
       var MIN_YEAR = 2026, MIN_MONTH = 4, MAX_YEAR = 2027, MAX_MONTH = 3;
       // Events come straight from the Events Schedule table below, so editing that
       // table is all it takes to update the calendar. Season runs May-Apr:
-      // months May-Dec are 2026, Jan-Apr are 2027. Practice rows are skipped.
+      // months May-Dec are 2026, Jan-Apr are 2027. Only rows marked "HWC Coaches Attending" show.
       var MEETS = {};
       function loadMeets(){
         var rows = document.querySelectorAll('#events-schedule tbody tr');
@@ -2264,6 +2263,7 @@ footer span { color: var(--crimson-bright); }
           if (td.length < 4) return;
           var kind = td[3].textContent.trim();
           if (/^practice$/i.test(kind)) return;
+          if (!tr.classList.contains('coached')) return;   // only events HWC coaches attend
           var nameCell = td[1].cloneNode(true);
           nameCell.querySelectorAll('.coach-flag, .coach-flag-off, .next-badge, .up-next').forEach(function(x){ x.remove(); });
           var name = nameCell.textContent.replace(/\s+/g, ' ').trim();
@@ -2308,7 +2308,7 @@ footer span { color: var(--crimson-bright); }
             var e = document.createElement('div');
             e.className = 'cal-event meet';
             if (m.coached) e.className += ' coached';
-            var k = document.createElement('span'); k.className = 'cal-event-kind'; k.textContent = m.kind + (m.coached ? ' \u2605' : ''); e.appendChild(k);
+            var k = document.createElement('span'); k.className = 'cal-event-kind'; k.textContent = m.kind; e.appendChild(k);
             if (m.coached) k.title = 'HWC coaches attending';
             if (m.page){
               var a = document.createElement('a'); a.href = '#' + m.page; a.textContent = m.name;
