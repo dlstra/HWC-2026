@@ -3005,7 +3005,7 @@ document.addEventListener("click", function(e) {
 // Paste each link between the quotes. Any link left blank stays hidden
 // on the page and in the menu, so nothing broken ever shows.
 var CTI_LINKS = [
-  { label: "Dual Team Roster",   url: "https://docs.google.com/spreadsheets/d/1yzTENn8LJWsSVw2AiBETfAKSl4v8f7FEf5WmaE3mTn8/view?usp=sharing" },
+  { label: "Dual Team Roster",   url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgn6Vo0xf3BXzbAVlAN_ZvOxmEq4ZQ4_0uQ9KzPJmC2PxgzmSJXMJe-nRdtiTvybmQUtM4zvk_G16P/pubhtml?gid=2041276913&single=true" },
   { label: "Tournament Details", url: "https://txusaw.com/event/come-take-it-duals/" },
   { label: "Travel Information", url: "https://docs.google.com/document/d/1ks-Dq5_C1yHlMBlbF3TLO_PNSv3nIekRsXBI-9f-0rk/view?usp=sharing" },
   { label: "Shop Store",         url: "https://highlander-wrestling-club-ots2026.itemorder.com/shop/home/" }
@@ -3043,7 +3043,7 @@ var CTI_WEIGHTS = [
 ];
 // Published CSV of the roster sheet's "Roster" tab (Weight | Filled | Name | Team).
 // Weights marked Paid or Filled there show as Taken. Leave blank to show all as open.
-var CTI_ROSTER_CSV = "";
+var CTI_ROSTER_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgn6Vo0xf3BXzbAVlAN_ZvOxmEq4ZQ4_0uQ9KzPJmC2PxgzmSJXMJe-nRdtiTvybmQUtM4zvk_G16P/pub?gid=2041276913&single=true&output=csv";
 function renderCTIWeights(taken) {
   var box = document.getElementById("cti-weights");
   if (!box) return;
