@@ -902,6 +902,11 @@ section.alt { background: var(--dark2); }
 .cal-event .cal-event-time { white-space: nowrap; }   /* break after the group, never inside the time */
 .cal-event.cancelled .cal-event-time { text-decoration: line-through; }
 .cal-event .cal-event-tag { display: block; color: var(--crimson-bright); font-weight: 700; letter-spacing: 1px; font-size: .68rem; }
+.cal-event.meet { background: rgba(176,122,60,0.18); border-left-color: #c8924c; color: #f3e2c0; cursor: default; }
+.cal-event.meet a { color: inherit; text-decoration: none; }
+.cal-event.meet a:hover { text-decoration: underline; }
+.cal-event .cal-event-kind { display: block; color: #d9a566; font-weight: 700; letter-spacing: 1px; font-size: .68rem; text-transform: uppercase; }
+.cal-legend .dot.meet { background: #c8924c; }
 .cal-legend { display: flex; align-items: center; gap: 1.4rem; margin-top: .9rem; font-family: var(--condensed); font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--silver-dim); }
 .cal-legend span { display: inline-flex; align-items: center; gap: .5em; }
 .cal-legend .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson-bright); display: inline-block; }
@@ -2233,6 +2238,7 @@ footer span { color: var(--crimson-bright); }
       <div class="cal-legend">
         <span><span class="dot"></span> Practice</span>
         <span><span class="dot cancelled"></span> Cancelled</span>
+        <span><span class="dot meet"></span> Duals / Tournaments</span>
       </div>
     </div>
 
@@ -2245,6 +2251,11 @@ footer span { color: var(--crimson-bright); }
       var nextBtn = document.getElementById('calNext');
       var MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       var MIN_YEAR = 2026, MIN_MONTH = 4, MAX_YEAR = 2027, MAX_MONTH = 2;
+      // Duals and tournaments shown on the calendar (page = site page to open when clicked)
+      var MEETS = {
+        "2027-01-09": [{ kind: "Dual", name: "Come & Take It Duals", page: "cti" }, { kind: "Tournament", name: "Texas Nationals" }],
+        "2027-01-10": [{ kind: "Dual", name: "Come & Take It Duals", page: "cti" }, { kind: "Tournament", name: "Texas Nationals" }]
+      };
       var today = new Date();
       var cur = { year: today.getFullYear(), month: today.getMonth() };
       if (cur.year < MIN_YEAR || (cur.year === MIN_YEAR && cur.month < MIN_MONTH)) { cur = { year: MIN_YEAR, month: MIN_MONTH }; }
@@ -2271,6 +2282,17 @@ footer span { color: var(--crimson-bright); }
           dnum.textContent = day;
           cell.appendChild(dnum);
           var key = cur.year + '-' + pad(cur.month + 1) + '-' + pad(day);
+          (MEETS[key] || []).forEach(function(m){
+            var e = document.createElement('div');
+            e.className = 'cal-event meet';
+            var k = document.createElement('span'); k.className = 'cal-event-kind'; k.textContent = m.kind; e.appendChild(k);
+            if (m.page){
+              var a = document.createElement('a'); a.href = '#' + m.page; a.textContent = m.name;
+              a.addEventListener('click', function(ev){ ev.preventDefault(); showPage(m.page); });
+              e.appendChild(a);
+            } else { e.appendChild(document.createTextNode(m.name)); }
+            cell.appendChild(e);
+          });
           var evts = PRACTICES[key];
           if (evts){
             evts.forEach(function(ev){
