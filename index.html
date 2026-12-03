@@ -358,6 +358,19 @@ nav button.cta:hover, nav a.cta:hover { background: var(--crimson-bright); box-s
 .sponsors-nav-wrap { position: relative; display: inline-flex; align-items: center; }
 .sponsors-nav-wrap .matbash-menu { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
 /* COME & TAKE IT DUALS */
+nav button#nav-cti, .mobile-nav-menu button#mnav-cti {
+  background: url("bronze-plaque.png") center / 125% 190% no-repeat;
+  border: 1px solid #a8743a; border-radius: 6px;
+  font-size: 0.95rem; letter-spacing: 2.5px; padding: 13px 24px;
+  color: #f6e7c8; text-shadow: 0 1px 0 rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7);
+  box-shadow: 0 0 0 1px rgba(205,145,75,0.55), 0 0 18px rgba(205,127,50,0.45), inset 0 0 10px rgba(0,0,0,0.35);
+}
+nav button#nav-cti:hover, nav button#nav-cti.active, .mobile-nav-menu button#mnav-cti:hover {
+  background: url("bronze-plaque.png") center / 125% 190% no-repeat;
+  color: #fff6e0; filter: brightness(1.15);
+  box-shadow: 0 0 0 1px rgba(230,170,95,0.8), 0 0 26px rgba(225,150,70,0.65), inset 0 0 10px rgba(0,0,0,0.3);
+}
+.mobile-nav-menu button#mnav-cti { margin: 4px 0; }
 .cti-nav-wrap.cti-hidden { display: none !important; }
 .cti-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 0 auto 48px; text-align: left; }
 .cti-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(192,39,45,0.35); border-radius: 10px; padding: 22px 24px; }
