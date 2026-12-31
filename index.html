@@ -2024,13 +2024,14 @@ footer span { color: var(--crimson-bright); }
 <div class="cow-found-toast" id="cow-toast">⚔️ THE HIGHLANDER STRIKES!</div>
 
 <!-- Notice hides itself after data-until; delete the block once it has expired -->
-<div class="site-notice" id="site-notice" data-until="2026-12-31T20:00:00-06:00" hidden>
+<div class="site-notice" id="site-notice" data-until="2026-12-31T21:00:00-06:00" hidden>
   ⚔️ Tonight, Thu 12/31: Advanced practice 4:00–5:30 PM &nbsp;·&nbsp; This is the only class tonight
 </div>
 <script>
   (function(){
     var n = document.getElementById('site-notice');
-    if (Date.now() < new Date(n.dataset.until).getTime()) n.hidden = false;
+    var left = new Date(n.dataset.until).getTime() - Date.now();
+    if (left > 0) { n.hidden = false; if (left < 864e5) setTimeout(function(){ n.hidden = true; }, left); }
   })();
 </script>
 
