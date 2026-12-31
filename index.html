@@ -2023,15 +2023,30 @@ footer span { color: var(--crimson-bright); }
 
 <div class="cow-found-toast" id="cow-toast">⚔️ THE HIGHLANDER STRIKES!</div>
 
-<!-- Notice hides itself after data-until; delete the block once it has expired -->
-<div class="site-notice" id="site-notice" data-until="2026-12-31T21:00:00-06:00" hidden>
+<!-- Site notice. ALWAYS set data-ends to when the event is over: the notice is removed 5 hours
+     after that at the latest. data-until is optional and takes it down sooner. -->
+<div class="site-notice" id="site-notice" data-ends="2026-12-31T17:30:00-06:00" data-until="2026-12-31T21:00:00-06:00" hidden>
   ⚔️ Tonight, Thu 12/31: Advanced practice 4:00–5:30 PM &nbsp;·&nbsp; This is the only class tonight
 </div>
 <script>
   (function(){
     var n = document.getElementById('site-notice');
-    var left = new Date(n.dataset.until).getTime() - Date.now();
-    if (left > 0) { n.hidden = false; if (left < 864e5) setTimeout(function(){ n.hidden = true; }, left); }
+    if (!n) return;
+    var MAX_AFTER = 5 * 36e5;   // never longer than 5 hours after the event ends
+    var ends = Date.parse(n.dataset.ends), until = Date.parse(n.dataset.until);
+    var down = isNaN(ends) ? NaN : ends + MAX_AFTER;
+    if (!isNaN(until)) down = isNaN(down) ? until : Math.min(down, until);
+    function check(){
+      if (!n) return;
+      if (Date.now() < down) { n.hidden = false; return; }
+      n.remove(); n = null;
+    }
+    check();
+    setInterval(check, 30000);
+    // phones freeze open tabs: check again the moment someone comes back to the page
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('pageshow', check);
+    window.addEventListener('focus', check);
   })();
 </script>
 
@@ -2404,7 +2419,7 @@ footer span { color: var(--crimson-bright); }
        editing the table is the only upkeep. Counts Tournament and Dual rows
        (only rows marked .coached, once any row is), skips clinics/camps/training. Dates there are MM/DD without a year:
        Jul-Dec belong to the season's first year, Jan-Jun to the next. An
-       event stays "next" until its last day ends, then the next one takes
+       event stays "next" until 10 PM on its last day, then the next one takes
        over. Events sharing a start date are shown together. */
     (function(){
       var table = document.getElementById('events-schedule');
@@ -2417,7 +2432,7 @@ footer span { color: var(--crimson-bright); }
       function toDate(md, y0, endOfDay){
         var p = md.split('/'), m = +p[0] - 1, d = +p[1];
         var y = m >= 6 ? y0 : y0 + 1;
-        return endOfDay ? new Date(y, m, d, 23, 59, 59) : new Date(y, m, d, START_HOUR);
+        return endOfDay ? new Date(y, m, d, 22, 0, 0) : new Date(y, m, d, START_HOUR);
       }
 
       function events(now){
@@ -3136,7 +3151,7 @@ function loadCTIRoster() {
     .catch(function () {});
 }
 loadCTIRoster();
-var CTI_HIDE_AFTER = new Date("2027-01-11T00:00:00-06:00"); // menu button disappears after the event
+var CTI_HIDE_AFTER = new Date("2027-01-10T22:00:00-06:00"); // menu button disappears at 10 PM on the last day
 (function buildCTI() {
   var live = CTI_LINKS.filter(function (l) { return l.url; });
   document.querySelectorAll(".cti-menu").forEach(function (menu) {
@@ -3147,7 +3162,10 @@ var CTI_HIDE_AFTER = new Date("2027-01-11T00:00:00-06:00"); // menu button disap
   });
   var page = document.getElementById("cti-page-links");
   if (page) page.innerHTML = live.map(function (l) { return '<a href="' + l.url + '" target="_blank" rel="noopener" class="hero-cta">' + l.label + '</a>'; }).join("");
-  if (new Date() >= CTI_HIDE_AFTER) document.querySelectorAll(".cti-nav-wrap").forEach(function (el) { el.classList.add("cti-hidden"); });
+  function hideCTI() { if (new Date() >= CTI_HIDE_AFTER) document.querySelectorAll(".cti-nav-wrap").forEach(function (el) { el.classList.add("cti-hidden"); }); }
+  hideCTI();
+  setInterval(hideCTI, 60000);
+  document.addEventListener("visibilitychange", hideCTI);
 })();
 function toggleCTI() {
   var d = document.getElementById("cti-menu"), m = document.getElementById("cti-menu-mobile");
