@@ -553,6 +553,11 @@ section.alt { background: var(--dark2); }
   font-family: var(--display); font-size: 1.7rem; letter-spacing: 2px;
   text-transform: uppercase; color: var(--silver-light); margin: 0.2rem 0 0.4rem;
 }
+.next-meet-coach {
+  font-family: var(--display); font-size: 1.35rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--crimson-bright); margin: 0 0 0.5rem;
+}
+.next-meet-coach[hidden] { display: none; }
 .next-meet-meta { font-family: var(--body); font-size: 1.05rem; color: var(--text-dim); }
 .next-meet-clock { display: flex; justify-content: center; gap: 0.9rem; margin-top: 1.5rem; }
 .next-meet-unit {
@@ -574,6 +579,7 @@ section.alt { background: var(--dark2); }
 @media (max-width: 700px) {
   .next-meet { padding: 2rem 1.2rem 2.2rem; }
   .next-meet-name { font-size: 1.3rem; }
+  .next-meet-coach { font-size: 1.1rem; }
   .next-meet-clock { gap: 0.5rem; }
   .next-meet-unit { min-width: 0; flex: 1; max-width: 80px; padding: 0.7rem 0.3rem 0.6rem; }
   .next-meet-num { font-size: 1.8rem; }
@@ -2149,6 +2155,7 @@ footer span { color: var(--crimson-bright); }
   <div class="next-meet" id="next-meet" hidden aria-live="off">
     <div class="section-label">Next Tournament</div>
     <div class="next-meet-name" id="next-meet-name"></div>
+    <div class="next-meet-coach" id="next-meet-coach" hidden>HWC Coaches Attending</div>
     <div class="next-meet-meta" id="next-meet-meta"></div>
     <div class="next-meet-clock" id="next-meet-clock">
       <div class="next-meet-unit"><span class="next-meet-num" data-u="d">0</span><span class="next-meet-lbl">Days</span></div>
@@ -2435,6 +2442,13 @@ footer span { color: var(--crimson-bright); }
         return endOfDay ? new Date(y, m, d, 22, 0, 0) : new Date(y, m, d, START_HOUR);
       }
 
+      // the event's name without the coach badge or other tags (the name itself may be a link)
+      function eventName(cell){
+        var n = cell.cloneNode(true);
+        n.querySelectorAll('.coach-flag, .coach-flag-off, .next-badge, .up-next').forEach(function(x){ x.remove(); });
+        return n.textContent.replace(/\s+/g, ' ').trim();
+      }
+
       function events(now){
         var y0 = seasonStartYear(now), list = [];
         var anyCoached = !!table.querySelector('tr.coached');   // only events HWC coaches attend
@@ -2445,7 +2459,8 @@ footer span { color: var(--crimson-bright); }
           var parts = c[0].textContent.trim().split(/\s*[\u2013-]\s*/);
           if (!/^\d{1,2}\/\d{1,2}$/.test(parts[0])) return;
           list.push({
-            name: (c[1].firstChild && c[1].firstChild.nodeType === 3 ? c[1].firstChild.textContent : c[1].textContent).trim(),
+            name: eventName(c[1]),
+            coached: r.classList.contains('coached'),
             where: c[2].textContent.trim(),
             when: c[0].textContent.trim(),
             start: toDate(parts[0], y0, false),
@@ -2456,6 +2471,7 @@ footer span { color: var(--crimson-bright); }
       }
 
       var nameEl = document.getElementById('next-meet-name'),
+          coachEl = document.getElementById('next-meet-coach'),
           metaEl = document.getElementById('next-meet-meta'),
           clockEl = document.getElementById('next-meet-clock'),
           liveEl = document.getElementById('next-meet-live'),
@@ -2474,6 +2490,7 @@ footer span { color: var(--crimson-bright); }
         nameEl.textContent = names.length > 1
           ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]
           : names[0];
+        coachEl.hidden = !same.every(function(e){ return e.coached; });
         metaEl.textContent = first.when + '  \u00b7  ' + first.where;
         var ms = first.start - now;
         if (ms <= 0){ clockEl.hidden = true; liveEl.hidden = false; return; }
@@ -2491,7 +2508,7 @@ footer span { color: var(--crimson-bright); }
 
 
     <div class="section-title" style="font-size:1.4rem;margin-bottom:1rem;margin-top:2.5rem;">Cancelled <span>Practices</span></div>
-    <div class="schedule-wrapper"><table class="schedule-table">
+    <div class="schedule-wrapper"><table class="schedule-table" id="cancelled-practices">
       <thead><tr><th>Date</th><th>Event</th><th>Location</th><th>Type</th></tr></thead>
       <tbody>
         <tr><td>05/18</td><td>Monday Practice (All) &nbsp;·&nbsp; 6:00–7:30 PM &nbsp;·&nbsp; <span style="color:#C0272D;font-weight:700;letter-spacing:1px;">CANCELLED</span></td><td>TWHS</td><td><span class="event-type practice">Practice</span></td></tr>
@@ -3462,7 +3479,11 @@ function injectOrnaments() {
 
 setTimeout(injectOrnaments, 120);
 
-/* ── FILTER PAST SCHEDULE EVENTS ── */
+/* ── FILTER PAST SCHEDULE EVENTS ──
+   Events drop off the day after they end. Cancelled practices stay listed
+   until they are 3 days past. Dates are MM/DD without a year, so the year comes
+   from the season: events run Jul-Jun (same as the countdown), practices
+   May-Apr (same as the calendar). */
 function filterPastEvents() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -3474,11 +3495,12 @@ function filterPastEvents() {
     const endStr = parts[parts.length - 1].trim();
     const [m, d] = endStr.split('/').map(Number);
     if (!m || !d) return;
-    // Try current year; if that puts it far in the past, try next year
-    let yr = today.getFullYear();
-    let evt = new Date(yr, m - 1, d);
-    if (evt < today && (today - evt) > 150 * 864e5) evt = new Date(yr + 1, m - 1, d);
-    if (evt < today) row.style.display = 'none';
+    const cancelled = !!row.closest('#cancelled-practices');
+    const firstMonth = cancelled ? 5 : 7;
+    const y0 = today.getFullYear() - (today.getMonth() + 1 >= firstMonth ? 0 : 1);
+    const evt = new Date(m >= firstMonth ? y0 : y0 + 1, m - 1, d);
+    const daysPast = Math.round((today - evt) / 864e5);
+    if (daysPast >= (cancelled ? 3 : 1)) row.style.display = 'none';
   });
 }
 filterPastEvents();
